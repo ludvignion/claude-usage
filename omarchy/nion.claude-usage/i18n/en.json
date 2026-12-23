@@ -1,0 +1,38 @@
+{
+  "title": "Claude",
+  "percent": "%1%",
+  "tokens": "%1 tokens",
+  "today": "Today",
+  "today.activity": "%1 · %2",
+  "prompts": {
+    "one": "%1 prompt",
+    "other": "%1 prompts"
+  },
+  "sessions": {
+    "one": "%1 session",
+    "other": "%1 sessions"
+  },
+  "week": "Last 7 days",
+  "allTime": "All time",
+  "model.detail": "in %1 · out %2 · cache read %3 · write %4",
+  "reset.now": "Resets now",
+  "reset.days": "Resets in %1d %2h",
+  "reset.hours": "Resets in %1h %2m",
+  "reset.minutes": "Resets in %1m",
+  "updated.never": "Not updated yet",
+  "updated.now": "Updated just now",
+  "updated.minutes": {
+    "one": "Updated %1 minute ago",
+    "other": "Updated %1 minutes ago"
+  },
+  "updated.hours": {
+    "one": "Updated %1 hour ago",
+    "other": "Updated %1 hours ago"
+  },
+  "footer": "%1 · right-click to refresh",
+  "stale": "Limits aren't current. Run Claude Code to refresh its sign-in.",
+  "empty": "No Claude usage found yet. Use Claude Code and it shows up here.",
+  "tooltip.empty": "Claude usage",
+  "tooltip.tokens": "%1 tokens today",
+  "tooltip.session": "Claude session %1 · %2"
+}

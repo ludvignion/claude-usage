@@ -1,0 +1,8 @@
+node_modules/
+dist/
+desktop/app-icon.png~
+target/
+*.vsix
+*.zip
+.DS_Store
+desktop/src-tauri/gen/

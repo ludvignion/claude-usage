@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "nion.claude-usage",
+  "name": "Claude Usage",
+  "version": "1.0.0",
+  "author": "nion",
+  "license": "MIT",
+  "description": "Claude limits and token usage at a glance in the bar, with a breakdown by day and model.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Claude Usage",
+    "description": "Claude's session or weekly limit in the bar; click for limits, today's tokens, the last week and models.",
+    "category": "AI",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "barMetric": "Session",
+      "refreshIntervalSec": 300
+    },
+    "schema": [
+      {
+        "key": "barMetric",
+        "type": "enum",
+        "label": "Shown in the bar",
+        "options": [
+          "Session",
+          "Weekly",
+          "Tokens"
+        ],
+        "defaultValue": "Session",
+        "description": "The 5-hour session limit, the weekly limit, or today's tokens."
+      },
+      {
+        "key": "refreshIntervalSec",
+        "type": "integer",
+        "label": "Refresh interval (seconds)",
+        "min": 60,
+        "max": 3600,
+        "step": 30,
+        "defaultValue": 300
+      }
+    ]
+  }
+}

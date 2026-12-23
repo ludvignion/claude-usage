@@ -1,0 +1,76 @@
+{
+  "name": "claude-usage-bar",
+  "displayName": "Claude Usage Bar",
+  "publisher": "ludvignion",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Claude Code limits and token usage in the status bar of VS Code and Cursor.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ludvignion/claude-usage"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "claude",
+    "claude code",
+    "usage",
+    "tokens",
+    "status bar"
+  ],
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeUsage.showDetails",
+        "title": "Claude Usage: Show Details"
+      },
+      {
+        "command": "claudeUsage.refresh",
+        "title": "Claude Usage: Refresh"
+      }
+    ],
+    "configuration": {
+      "title": "Claude Usage",
+      "properties": {
+        "claudeUsage.barMetric": {
+          "type": "string",
+          "enum": [
+            "session",
+            "weekly",
+            "tokens"
+          ],
+          "default": "session",
+          "description": "What the status bar shows: the 5-hour session limit, the weekly limit, or today's tokens."
+        },
+        "claudeUsage.refreshIntervalSec": {
+          "type": "integer",
+          "minimum": 60,
+          "maximum": 3600,
+          "default": 300,
+          "description": "How often to read the transcripts and ask Anthropic for the limits."
+        },
+        "claudeUsage.alignment": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ],
+          "default": "right",
+          "description": "Which side of the status bar the item sits on."
+        }
+      }
+    }
+  }
+}

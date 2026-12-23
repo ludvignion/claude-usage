@@ -1,0 +1,27 @@
+{
+  "name": "claude-usage",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test core/test/core.test.ts && node omarchy/nion.claude-usage/tests/model.test.cjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "build:vscode": "esbuild vscode/src/extension.ts --bundle --platform=node --format=cjs --target=node18 --external:vscode --outfile=vscode/dist/extension.js",
+    "package:vscode": "npm run build:vscode && cd vscode && vsce package --no-dependencies -o ../claude-usage-bar.vsix",
+    "build:desktop-ui": "esbuild desktop/ui/main.ts --bundle --format=esm --target=es2021 --outfile=desktop/dist/main.js && node desktop/ui/copy-static.js",
+    "usage": "node core/cli.ts",
+    "build:skill": "esbuild skill/src/claude-usage.ts --bundle --platform=node --format=esm --target=node18 --outfile=skill/claude-usage-report/scripts/claude-usage.mjs",
+    "package:skill": "npm run build:skill && cd skill && rm -f ../claude-usage-report.zip && zip -qr ../claude-usage-report.zip claude-usage-report",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/cli": "^2",
+    "@types/node": "^22",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0"
+  }
+}
